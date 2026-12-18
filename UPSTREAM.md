@@ -24,8 +24,8 @@ minified-file extraction explicitly enabled as documented in
 
 This request covers the original parent packages rather than recursively creating
 forks for every dependency of this new tool. Inherited deprecated dependency
-versions include glob@7.2.3, inflight@1.0.6, rimraf@2.7.1,
-mkdirp-promise@5.0.1 and lodash.clone@4.5.0. Exact installed versions and
+versions include mkdirp-promise@5.0.1 and lodash.clone@4.5.0; glob 7 and
+rimraf 2 were replaced by glob 15 and Node's fs.rm. Exact installed versions and
 warnings are recorded by installation verification; this is not an unrestricted
 Production Dependency Closure Policy pass. Vulnerabilities, invalid engines,
 peers, integrity, lifecycle failures and deprecation of this maintained package

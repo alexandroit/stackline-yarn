@@ -31,7 +31,8 @@ const write: (
   position: ?number,
 ) => Promise<void> = promisify(fs.write);
 
-export const unlink: (path: string) => Promise<void> = promisify(require('rimraf'));
+// Recursive like rimraf: ignores missing paths and retries busy entries 3 times.
+export const unlink = (path: string): Promise<void> => fs.promises.rm(path, {recursive: true, force: true, maxRetries: 3});
 
 /**
  * Unlinks the destination to force a recreation. This is needed on case-insensitive file systems

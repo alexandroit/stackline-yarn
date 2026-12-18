@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5 - 2026-12-18
+
+- Runtime `glob` moved from 7.2.3 to 15.0.8 (CVE-2026-144291), keeping glob 7 matching semantics for workspace patterns (case-sensitive, sorted results), and `rimraf` 2 was removed: recursive removal now uses `fs.promises.rm` with the same retry behavior. Consumer installs report 0 `npm audit` findings.
+- Development dependencies moved to fixed releases: `cross-spawn` 7.1.2 (CVE-2026-137197, CVE-2026-137198), `glob` 15.0.8 (CVE-2026-137196, CVE-2026-144291), `minimatch` 11.0.18 (CVE-2026-140006, CVE-2026-140008), `terser` 5.51.4 (CVE-2026-140012).
+- The historical upstream integration harness under `packages/pkg-tests` (not run by CI and not published) keeps its original `yarn.lock` files; they are not part of any install of this package.
+- CI and release builds run on the Node.js 24.24.0 security release (Node.js 22 and 26 lanes moved to 22.24.0 and 26.15.1 where tested).
+- `npm audit` of the development install reports 0 vulnerabilities (previously 14).
+
 ## 1.0.4 - 2026-11-04
 
 - Correct the current package version and installation examples in the published README.

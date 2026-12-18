@@ -5,7 +5,7 @@ import type Reporter from '../reporters/base-reporter.js';
 import type {CopyFileAction} from './fs-normalized.js';
 
 import fs from 'fs';
-import globModule from 'glob';
+import {glob as globModule} from 'glob';
 import os from 'os';
 import path from 'path';
 
@@ -42,7 +42,11 @@ export const exists: (path: string) => Promise<boolean> = promisify(fs.exists, t
 export const lstat: (path: string) => Promise<fs.Stats> = promisify(fs.lstat);
 export const chmod: (path: string, mode: number | string) => Promise<void> = promisify(fs.chmod);
 export const link: (src: string, dst: string) => Promise<fs.Stats> = promisify(fs.link);
-export const glob: (path: string, options?: Object) => Promise<Array<string>> = promisify(globModule);
+// Keep glob 7 semantics: case-sensitive, `\\` as a Windows separator, results sorted.
+export const glob = async (path: string, options?: Object): Promise<Array<string>> =>
+  (await globModule(path, {nocase: false, windowsPathsNoEscape: process.platform === 'win32', ...options})).sort((a, b) =>
+    a.localeCompare(b, 'en'),
+  );
 export {unlink};
 
 // fs.copyFile uses the native file copying instructions on the system, performing much better
@@ -699,7 +703,7 @@ export async function symlink(src: string, dest: string): Promise<void> {
     }
   }
 
-  // We use rimraf for unlink which never throws an ENOENT on missing target
+  // unlink never throws an ENOENT on missing target
   await unlink(dest);
 
   if (process.platform === 'win32') {

@@ -1,15 +1,9 @@
 /* @flow */
 
-const temp = require('temp');
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 
 export default function(filename?: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    temp.mkdir(filename, function(err, path) {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(path);
-      }
-    });
-  });
+  return fs.promises.mkdtemp(path.join(os.tmpdir(), filename || 'd-'));
 }
